@@ -1,0 +1,84 @@
+# arr-dashboard documentation - built with Zensical (https://zensical.org)
+#   pip install -r requirements-docs.txt
+#   zensical serve            # preview on http://localhost:8000
+#   zensical build --strict   # what CI runs
+
+[project]
+site_name = "arr-dashboard"
+site_description = "One dashboard for Sonarr, Radarr, Lidarr, Readarr, Prowlarr, Emby, Jellyfin and Plex - built with Laravel, five languages"
+site_url = "https://jwklijnsma.github.io/arr-dashboard/"
+repo_url = "https://github.com/jwklijnsma/arr-dashboard"
+repo_name = "jwklijnsma/arr-dashboard"
+edit_uri = "edit/main/docs/"
+copyright = "arr-dashboard - MIT licensed"
+
+nav = [
+  { "Home" = "index.md" },
+  { "Getting started" = [
+    { "Install" = "getting-started/install.md" },
+    { "Configuration" = "getting-started/configuration.md" },
+    { "Single sign-on" = "getting-started/sso.md" },
+  ] },
+  { "Using arr-dashboard" = [
+    { "Pages" = "usage/pages.md" },
+    { "Instances" = "usage/instances.md" },
+    { "Languages" = "usage/languages.md" },
+  ] },
+  { "Reference" = [
+    { "How it works" = "reference/architecture.md" },
+    { "Security" = "reference/security.md" },
+    { "Development" = "reference/development.md" },
+    { "Releases and updates" = "reference/releases.md" },
+  ] },
+]
+
+[project.theme]
+language = "en"
+features = [
+  "content.action.edit",
+  "content.code.annotate",
+  "content.code.copy",
+  "navigation.footer",
+  "navigation.sections",
+  "navigation.tabs",
+  "navigation.top",
+  "search.highlight",
+]
+
+[project.theme.icon]
+logo = "material/view-dashboard"
+repo = "fontawesome/brands/github"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "green"
+accent = "light green"
+toggle.icon = "material/weather-night"
+toggle.name = "Dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "green"
+accent = "light green"
+toggle.icon = "material/weather-sunny"
+toggle.name = "Light mode"
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.details = {}
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.highlight.anchor_linenums = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.snippets = {}
+pymdownx.tabbed.alternate_style = true
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
