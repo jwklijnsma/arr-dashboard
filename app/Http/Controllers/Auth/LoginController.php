@@ -56,7 +56,7 @@ class LoginController extends Controller
             'name' => 'nullable|string|max:120',
             'password' => 'required|string|min:10|confirmed',
         ]);
-        $user = User::create(['username' => $data['username'], 'name' => $data['name'] ?: $data['username'],
+        $user = User::create(['username' => $data['username'], 'name' => ($data['name'] ?? null) ?: $data['username'],
             'password' => $data['password']]);
         Auth::login($user);
         $request->session()->regenerate();

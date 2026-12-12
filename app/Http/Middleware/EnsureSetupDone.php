@@ -14,12 +14,15 @@ class EnsureSetupDone
     public function handle(Request $request, Closure $next): Response
     {
         $open = ['setup', 'setup.store', 'lang'];
-        if (! in_array($request->route()?->getName(), $open, true)
-            && ! app(Oidc::class)->enabled()
-            && ! User::query()->exists()) {
+        if (! in_array($request->route()?->getName(), $open, true) && self::needed()) {
             return redirect()->route('setup');
         }
 
         return $next($request);
+    }
+
+    public static function needed(): bool
+    {
+        return ! app(Oidc::class)->enabled() && ! User::query()->exists();
     }
 }

@@ -44,7 +44,7 @@ jobs:
       - name: Pint
         run: vendor/bin/pint --test
       - name: PHPUnit
-        run: php artisan test
+        run: vendor/bin/phpunit --display-warnings --display-deprecations --display-notices
       - name: Translations complete
         run: php tools/lang-check.php
       - name: Routes and views compile

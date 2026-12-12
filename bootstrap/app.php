@@ -16,7 +16,8 @@ return Application::configure(basePath: dirname(__DIR__))
         // Behind Traefik (or any reverse proxy): trust its X-Forwarded-* headers.
         $middleware->trustProxies(at: '*');
         $middleware->web(append: [SetLocale::class, EnsureSetupDone::class]);
-        $middleware->redirectGuestsTo(fn () => route('login'));
+        // No accounts and no single sign-on yet: guests go to the first-run setup instead.
+        $middleware->redirectGuestsTo(fn () => EnsureSetupDone::needed() ? route('setup') : route('login'));
         $middleware->redirectUsersTo(fn () => route('dashboard'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
