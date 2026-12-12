@@ -1,0 +1,53 @@
+name: ci
+
+# Tests arr-dashboard: code style (Pint), the PHPUnit suite (every *arr / media server
+# call is faked) and the translations. No secrets; safe for every push and pull request.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  # Called by release.yml, so a release is only tagged on a commit that passes.
+  workflow_call:
+    inputs:
+      ref:
+        description: Commit to check
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ inputs.ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  php:
+    runs-on: ${{ vars.ARR_DASHBOARD_RUNNER == 'self-hosted' && !github.event.pull_request.head.repo.fork && fromJSON('["self-hosted","projects"]') || 'ubuntu-latest' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ["8.3", "8.4"]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: intl, pdo_sqlite, mbstring
+          coverage: none
+          tools: composer:v2
+      - name: Composer
+        run: composer install --no-interaction --no-progress --prefer-dist
+      - name: Pint
+        run: vendor/bin/pint --test
+      - name: PHPUnit
+        run: vendor/bin/phpunit --display-warnings --display-deprecations --display-notices
+      - name: Translations complete
+        run: php tools/lang-check.php
+      - name: Routes and views compile
+        run: |
+          php artisan route:list --no-interaction > /dev/null
+          php artisan view:cache --no-interaction

@@ -1,0 +1,13 @@
+services:
+  arr-dashboard:
+    image: ghcr.io/jwklijnsma/arr-dashboard:latest
+    container_name: arr-dashboard
+    ports: ["8080:8080"]
+    volumes: ["arr-dashboard-data:/data"]
+    environment:
+      APP_URL: http://localhost:8080
+      APP_TIMEZONE: Europe/Amsterdam
+      # ARR_DASHBOARD_INSTANCES: '[{"name":"Sonarr","type":"sonarr","url":"http://192.168.1.10:8989","api_key":"..."}]'
+    restart: unless-stopped
+volumes:
+  arr-dashboard-data:
