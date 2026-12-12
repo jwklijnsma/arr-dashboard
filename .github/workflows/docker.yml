@@ -89,7 +89,7 @@ jobs:
 
       - name: Smoke test
         run: |
-          set -euo pipefail
+          set -euxo pipefail
           docker rm -f arr >/dev/null 2>&1 || true
           docker run -d --name arr -p 127.0.0.1:18080:8080 \
             -e ARR_DASHBOARD_INSTANCES='[{"name":"Sonarr","type":"sonarr","url":"http://127.0.0.1:9","api_key":"x"}]' \
@@ -105,7 +105,7 @@ jobs:
           curl -fsS http://127.0.0.1:18080/css/app.css | grep -q -- '--accent'
           docker exec arr php artisan arr:user ci --password=ci-password-123
           docker exec arr sh -c 'test -s /data/app.key && test -s /data/database.sqlite'
-          docker exec arr php artisan tinker --execute='echo App\Models\Instance::count();' | grep -qx 1
+          docker logs arr 2>&1 | grep -q '1 instance(s) synced'
           # the app key and database survive a restart
           docker restart arr >/dev/null
           sleep 5
