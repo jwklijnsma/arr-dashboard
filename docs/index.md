@@ -18,6 +18,21 @@ It is a rewrite in Laravel of the ideas of [Kha-kis/arr-dashboard](https://githu
 search, now playing, local accounts and single sign-on. TRaSH Guides sync, Seerr, notifications and
 cleanup automation are not in it (yet).
 
+## How it fits together
+
+```mermaid
+flowchart LR
+  browser([Browser]) --> app
+  sso[OpenID Connect provider] -. "single sign-on" .-> app
+  subgraph box[arr-dashboard container]
+    app[Laravel on FrankenPHP<br>server-rendered pages] --> clients[Unified clients]
+    app --> db[(SQLite in /data<br>API keys encrypted)]
+  end
+  clients --> arr[Sonarr, Radarr,<br>Lidarr, Readarr]
+  clients --> prowlarr[Prowlarr<br>indexer search]
+  clients --> media[Emby, Jellyfin, Plex<br>now playing]
+```
+
 ## Quick start
 
 ```bash

@@ -21,6 +21,21 @@ Open <http://localhost:8080>, create the first account, add your instances — o
 `ARR_DASHBOARD_INSTANCES` ([configuration](https://jwklijnsma.github.io/arr-dashboard/getting-started/configuration/)).
 Single sign-on with OpenID Connect (Authentik and others) is built in.
 
+## How it fits together
+
+```mermaid
+flowchart LR
+  browser([Browser]) --> app
+  sso[OpenID Connect provider] -. "single sign-on" .-> app
+  subgraph box[arr-dashboard container]
+    app[Laravel on FrankenPHP<br>server-rendered pages] --> clients[Unified clients]
+    app --> db[(SQLite in /data<br>API keys encrypted)]
+  end
+  clients --> arr[Sonarr, Radarr,<br>Lidarr, Readarr]
+  clients --> prowlarr[Prowlarr<br>indexer search]
+  clients --> media[Emby, Jellyfin, Plex<br>now playing]
+```
+
 ## How it is built
 
 - **Laravel 12** on **FrankenPHP**, **SQLite** in `/data`, API keys encrypted at rest.
